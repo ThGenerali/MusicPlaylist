@@ -1,14 +1,28 @@
-﻿using System;
+﻿using Playlist.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
-
+//We will use the HttpClient class to make a request to the API and get the JSON data. We will use the GetStringAsync method to get the JSON data as a string. We will use the await keyword to wait for the response from the API. We will use a try-catch block to handle any exceptions that may occur during the request.
+using (HttpClient client = new HttpClient())
+{
+    try
+    {
+        string respost = await client.GetStringAsync("https://guilhermeonrails.github.io/api-csharp-songs/songs.json")!;
+        var musicas = JsonSerializer.Deserialize<List<Musica>>(respost);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Ocorreu um erro ao fazer a requisição: {ex.Message}");
+    }
+}
 namespace Playlist
 {
     internal class BandOptionsController
     {
-        public static void BandRegister()
+        public static void SearcMusic()
         {
             Console.Clear();
             Console.WriteLine("Which band do you want to register?");

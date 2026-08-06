@@ -1,8 +1,8 @@
-﻿using System;
+﻿using Playlist.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Playlist
 {
@@ -21,15 +21,15 @@ namespace Playlist
 
         //List<string> bandList = new List<string>();
 
-        static void PrintWelcomeMessage()
-        {
-            //This @(verbatim literal) let us write the way as we can see
-            Console.WriteLine(@"
+//        static void PrintWelcomeMessage()
+//        {
+//            //This @(verbatim literal) let us write the way as we can see
+//            Console.WriteLine(@"
        
-█▀ █▀█ █░█ █▄░█ █▀▄ █▀   █▀▀ █▀█ █▀█ █▀▄
-▄█ █▄█ █▄█ █░▀█ █▄▀ ▄█   █▄█ █▄█ █▄█ █▄▀
-");
-        }
+//█▀ █▀█ █░█ █▄░█ █▀▄ █▀   █▀▀ █▀█ █▀█ █▀▄
+//▄█ █▄█ █▄█ █░▀█ █▄▀ ▄█   █▄█ █▄█ █▄█ █▄▀
+//");
+//        }
         public static void PrintMenuOptions()
         {
             Console.WriteLine(@"

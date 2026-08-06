@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace Playlist.Models
@@ -13,11 +14,18 @@ namespace Playlist.Models
             Artista = artista;
             Nome = nome;
         }
-
+        [JsonPropertyName("song")]
         public string Nome { get; }
+
+        [JsonPropertyName("artist")]
         public Banda Artista { get; }
+
+        [JsonPropertyName("duration_ms")]
         public int Duracao { get; set; }
-        public bool Disponivel { get; set; }
+
+        [JsonPropertyName("genre")]
+        public bool Genero { get; set; }
+
         public string DescricaoResumida =>
             $"A música {Nome} pertence à banda {Artista}";
 
@@ -26,17 +34,9 @@ namespace Playlist.Models
 
         public void ExibirFichaTecnica()
         {
-            Console.WriteLine($"Nome: {Nome}");
-            Console.WriteLine($"Artista: {Artista.Nome}");
+            Console.WriteLine(DescricaoResumida);
+            Console.WriteLine($"Gênero: {Genero}");
             Console.WriteLine($"Duração: {Duracao}");
-            if (Disponivel)
-            {
-                Console.WriteLine("Disponível no plano.");
-            }
-            else
-            {
-                Console.WriteLine("Adquira o plano Plus+");
-            }
         }
     }
 }
