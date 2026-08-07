@@ -1,56 +1,61 @@
 ﻿using Playlist.Models;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-//We will use the HttpClient class to make a request to the API and get the JSON data. We will use the GetStringAsync method to get the JSON data as a string. We will use the await keyword to wait for the response from the API. We will use a try-catch block to handle any exceptions that may occur during the request.
-using (HttpClient client = new HttpClient())
-{
-    try
-    {
-        string respost = await client.GetStringAsync("https://guilhermeonrails.github.io/api-csharp-songs/songs.json")!;
-        var musicas = JsonSerializer.Deserialize<List<Musica>>(respost);
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Ocorreu um erro ao fazer a requisição: {ex.Message}");
-    }
-}
+using static System.Net.WebRequestMethods;
 namespace Playlist
 {
     internal class BandOptionsController
     {
-        public static void SearcMusic()
+        private static List<Musica> musicas = new List<Musica>();
+        public static async Task InitializeMusicas()
         {
-            Console.Clear();
-            Console.WriteLine("Which band do you want to register?");
-            string bandName = Console.ReadLine();
-            Program.registeredBands.Add(bandName, new List<int>()); //Add the band name as a key and an empty list of ratings as the value in the dictionary
-            Console.WriteLine($"the band {bandName} was registered successfully!");
-            Thread.Sleep(2000); //Wait 2 seconds before returning to the menu
-            Console.Clear();
-            Program.PrintMenuOptions();
+            using HttpClient client = new HttpClient();
+            string response = await client.GetStringAsync("https://guilhermeonrails.github.io/api-csharp-songs/songs.json");
+            musicas = JsonSerializer.Deserialize<List<Musica>>(response)!;
         }
 
-        public static void ShowAllBands()
+        public static List<string> GetAllGenre()
         {
-            Console.Clear();
-            Console.WriteLine("List of registered bands:");
-            //We have to get the bands names' keys in the dictionary. We can use the Keys property of the dictionary to get the list of keys (band names).
-            //In the for loop , we will iterate through the keys and print each band name. We will use the index of the loop to display the band number (i + 1) and the band name (registeredBands[i]).
-            for (int i = 0; i < Program.registeredBands.Keys.Count; i++) //We use registeredBands.Keys.Count to get the number of registered bands in the dictionary.
-            {
-                Console.WriteLine($"Band {i + 1}: {Program.registeredBands.Keys.ElementAt(i)}"); //We use registeredBands.Keys.ElementAt(i) to get the band name at the index i in the list of keys.
-
-            }
-            Console.WriteLine("Press any key to return to the menu...");
-            Console.ReadKey(); //Wait for the user to press a key before returning to the menu
-            Console.Clear();
-            Program.PrintMenuOptions();
+            List<string> genres = (from m in musicas
+                         select m.Genero)
+                         .Distinct()
+                         .ToList();           
+            return genres;
         }
 
+        public static SortedSet<string> GetAllArtist()
+        {
+            List<string> artists = (from m in musicas
+                                         select m.Artista)
+                                         .Distinct()
+                                         .ToList();
+            return new SortedSet<string>(artists);
+        }
+
+        public static List<string> GetArtistByGenre(string genre)
+        {
+            List<string> artists = (from m in musicas
+                                    where m.Genero == genre
+                                    select m.Artista)
+                                    .Distinct()
+                                    .ToList();
+            return artists;
+        }
+
+        public static List<string> GetMusicByArtist(string artist)
+        {
+            List<string> musicasByArtist = (from m in musicas
+                                    where m.Artista == artist
+                                    select m.Nome)
+                                    .Distinct()
+                                    .ToList();
+            return musicasByArtist;
+        }
         public static void RateABand()
         {
             Console.WriteLine("Rate a Band");
@@ -78,8 +83,6 @@ namespace Playlist
             }
             Thread.Sleep(2000);
             Console.Clear();
-            Program.PrintMenuOptions();
-
         }
 
         public static void ShowAverageRating()
@@ -104,7 +107,6 @@ namespace Playlist
             Console.WriteLine("Press any key to return to the menu...");
             Console.ReadKey(); 
             Console.Clear();
-            Program.PrintMenuOptions();
         }
     }
 }

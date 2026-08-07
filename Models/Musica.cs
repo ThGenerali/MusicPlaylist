@@ -9,22 +9,18 @@ namespace Playlist.Models
 {
     internal class Musica
     {
-        public Musica(Banda artista, string nome)
-        {
-            Artista = artista;
-            Nome = nome;
-        }
+        
         [JsonPropertyName("song")]
-        public string Nome { get; }
+        public string Nome { get; set; }
 
         [JsonPropertyName("artist")]
-        public Banda Artista { get; }
+        public string Artista { get; set; }
 
         [JsonPropertyName("duration_ms")]
         public int Duracao { get; set; }
 
         [JsonPropertyName("genre")]
-        public bool Genero { get; set; }
+        public string Genero { get; set; }
 
         public string DescricaoResumida =>
             $"A música {Nome} pertence à banda {Artista}";
