@@ -11,10 +11,34 @@ namespace Playlist.Filters
     {
         public static void todosOsGeneros(List<Musica> musicas)
         {
-            var todosOsGeneros = musicas.Select(generos => generos.Genero).Distinct().ToList();
+            var todosOsGeneros = musicas
+                .Select(generos => generos.Genero)
+                .Distinct()
+                .ToList();
             foreach (var genero in todosOsGeneros)
             {
                 Console.WriteLine(genero);
+            }
+        }
+
+        public static void ExibirArtistasPorGenero(List<Musica> musicas, string genero)
+        {
+            try
+            {
+                var artistasPorGenero = musicas
+                .Where(musica => musica.Genero.Contains(genero))
+                .Select(musica => musica.Artista)
+                .Distinct()
+                .ToList();
+                Console.WriteLine($"Artistas do gênero {genero}:");
+                foreach (var artista in artistasPorGenero)
+                {
+                    Console.WriteLine(artista);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ocorreu um erro: {ex.Message}");
             }
         }
     }
