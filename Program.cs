@@ -12,7 +12,9 @@ using (HttpClient client = new HttpClient())
     {
         string resposta = await client.GetStringAsync("https://guilhermeonrails.github.io/api-csharp-songs/songs.json");
         var musicas = JsonSerializer.Deserialize<List<Musica>>(resposta)!;
-        LinqFilter.todosOsGeneros(musicas);
+        //LinqFilter.todosOsGeneros(musicas);
+        Console.WriteLine("\n");
+        LinqOrder.ExibirListaDeArtistasOrdenada(musicas);
     }
     catch (Exception ex)
     {
