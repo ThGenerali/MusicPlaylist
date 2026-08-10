@@ -26,7 +26,7 @@ namespace Playlist.Filters
             try
             {
                 var artistasPorGenero = musicas
-                .Where(musica => musica.Genero.Contains(genero))
+                .Where(musica => musica.Genero.Contains(genero)) // Where is a condition to select a specific list that matches the condition
                 .Select(musica => musica.Artista)
                 .Distinct()
                 .ToList();
@@ -34,6 +34,27 @@ namespace Playlist.Filters
                 foreach (var artista in artistasPorGenero)
                 {
                     Console.WriteLine(artista);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ocorreu um erro: {ex.Message}");
+            }
+        }
+
+        public static void ExibirMusicasDoArtista(List<Musica> musicas, string artista)
+        {
+            try
+            {
+                var musicasDoArtista = musicas
+                    .Where(musica => musica.Artista.Contains(artista))
+                    .Select(musica => musica.Nome)
+                    .Distinct()
+                    .ToList();
+                Console.WriteLine($"Músicas do artista {artista}:");
+                foreach (var musica in musicasDoArtista)
+                {
+                    Console.WriteLine(musica);
                 }
             }
             catch (Exception ex)

@@ -16,7 +16,9 @@ using (HttpClient client = new HttpClient())
         //Console.WriteLine("\n");
         //LinqOrder.ExibirListaDeArtistasOrdenada(musicas);
         //Console.WriteLine("\n");
-        LinqFilter.ExibirArtistasPorGenero(musicas, "Rock");
+        //LinqFilter.ExibirArtistasPorGenero(musicas, "Rock");
+        //Console.WriteLine("\n");
+        LinqFilter.ExibirMusicasDoArtista(musicas, "Queen");
     }
     catch (Exception ex)
     {
