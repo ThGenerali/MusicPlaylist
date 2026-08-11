@@ -12,12 +12,12 @@ using (HttpClient client = new HttpClient())
     {
         string resposta = await client.GetStringAsync("https://guilhermeonrails.github.io/api-csharp-songs/songs.json");
         var musicas = JsonSerializer.Deserialize<List<Musica>>(resposta)!;
-        //LinqFilter.todosOsGeneros(musicas);
-        //Console.WriteLine("\n");
-        //LinqOrder.ExibirListaDeArtistasOrdenada(musicas);
-        //Console.WriteLine("\n");
-        //LinqFilter.ExibirArtistasPorGenero(musicas, "Rock");
-        //Console.WriteLine("\n");
+        LinqFilter.todosOsGeneros(musicas);
+        Console.WriteLine("\n");
+        LinqOrder.ExibirListaDeArtistasOrdenada(musicas);
+        Console.WriteLine("\n");
+        LinqFilter.ExibirArtistasPorGenero(musicas, "Rock");
+        Console.WriteLine("\n");
         LinqFilter.ExibirMusicasDoArtista(musicas, "Queen");
     }
     catch (Exception ex)
